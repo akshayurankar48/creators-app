@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import { db } from "@/db";
 import { creatorProfile } from "@/db/schema";
 import { getSession } from "@/lib/session";
-import { profileSchema, usernameCandidates, usernameSchema, websiteSchema, type ProfileInput } from "./schema";
+import { profileSchema, USERNAME_MAX, usernameCandidates, usernameSchema, websiteSchema, type ProfileInput } from "./schema";
 
 async function requireUserId() {
   const session = await getSession();
@@ -17,12 +17,25 @@ async function requireUserId() {
 /** Usernames from `candidates` that nobody else has, in order, at most `limit`. */
 async function freeUsernames(userId: string, candidates: string[], limit = 3) {
   if (candidates.length === 0) return [];
-  const rows = await db
-    .select({ username: creatorProfile.username })
-    .from(creatorProfile)
-    .where(and(inArray(creatorProfile.username, candidates), ne(creatorProfile.userId, userId)));
-  const taken = new Set(rows.map((r) => r.username));
-  return candidates.filter((c) => !taken.has(c)).slice(0, limit);
+  const free = async (list: string[]) => {
+    const rows = await db
+      .select({ username: creatorProfile.username })
+      .from(creatorProfile)
+      .where(and(inArray(creatorProfile.username, list), ne(creatorProfile.userId, userId)));
+    const taken = new Set(rows.map((r) => r.username));
+    return list.filter((c) => !taken.has(c));
+  };
+  const out = (await free(candidates)).slice(0, limit);
+  // Popular names can exhaust the fixed patterns: top up with random numbered variants
+  // so the creator is never left with "taken" and no way forward.
+  const base = candidates[0]?.replace(/[._]?\d+$/, "").slice(0, USERNAME_MAX - 4) ?? "creator";
+  for (let round = 0; out.length < limit && round < 3; round++) {
+    const extra = Array.from({ length: 6 }, () => `${base}${Math.floor(100 + Math.random() * 9900)}`).filter(
+      (c) => !out.includes(c) && !candidates.includes(c),
+    );
+    out.push(...(await free(extra)).slice(0, limit - out.length));
+  }
+  return out;
 }
 
 async function isTaken(userId: string, username: string) {
