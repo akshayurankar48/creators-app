@@ -1,0 +1,27 @@
+Fram "3a — Sign In or Sign Up (Creator) — Filled (Active)"  @0,0 1440x960  bgimage
+  Fram "Frame 1"  @0,0 1440x960  bg#FFFFFF/80  background_blur(0,0,4 )
+  Fram "Auth Card"  @440,223 560x611  col gap0 pad0/0/0/0 /  bg#FFFFFF  border1#E2E0E6  r24  drop_shadow(0,4,12 #000000/8)
+    Fram "Section A"  @441,224 558x432  col gap24 pad48/48/32/48 /CENTER
+      Fram "Brand Mark"  @684,272 72x72  row gap0 pad0/0/0/0 CENTER/CENTER  bgimage  r36
+      Fram "Heading Group"  @489,368 462x56  col gap4 pad0/0/0/0 /
+        Text "Welcome to Creators.app"  @489,368 462x28  Geist 600 20/28 #353241 center  "Welcome to Creators.app"
+        Text "Please sign in or sign up below."  @489,400 462x24  Geist 400 16/24 #5F5F69 center  "Please sign in or sign up below."
+      Fram "Email Row"  @489,448 462x24  row gap0 pad0/0/0/0 SPACE_BETWEEN/CENTER
+        Text "Email"  @489,448 43x24  Geist 600 16/24 #353241 left  "Email"
+        Fram "Mobile Toggle"  @779,448 172x24  row gap6 pad0/0/0/0 /CENTER
+          Inst "Icon/DeviceMobile"  @779,452 16x16
+            Inst "DeviceMobile"  @779,452 16x16
+          Text "Use Mobile Number"  @801,448 150x24  Geist 600 16/24 #5F5F69 left  "Use Mobile Number"
+      Inst "Textfield"  @489,496 462x56  row gap0 pad0/16/0/16 /CENTER  bg#FFFFFF  border1#E2E0E6  r8
+        Text "Label"  @505,512 430x24  Geist 400 16/24 #353241 left  "aanya@example.com"
+      Inst "Button"  @489,576 462x48  row gap0 pad8/24/8/24 CENTER/CENTER  bg#18171D  r8
+        Text "Button"  @644,588 153x24  Geist 600 16/24 #FFFFFF left  "Continue with Email"
+    Rect "Divider"  @441,656 558x1  bg#F0EEEB
+    Fram "Section B"  @441,657 558x176  col gap12 pad32/48/48/48 /
+      Fram "Social Button — Google"  @489,689 462x42  row gap10 pad8/24/8/24 CENTER/CENTER  bg#FAFAF8  border1#E2E0E6  r12
+        Inst "Social Icons"  @631,700 20x20
+          Grou "Vector"  @631,700 20x20
+        Text "Sign in with Google"  @661,698 148x24  Geist 600 16/24 #353241 left  "Sign in with Google"
+      Fram "Social Button — Apple"  @489,743 462x42  row gap10 pad8/24/8/24 CENTER/CENTER  bg#FAFAF8  border1#E2E0E6  r12
+        Inst "Social Icons"  @636,754 20x20
+        Text "Sign in with Apple"  @666,752 138x24  Geist 600 16/24 #353241 left  "Sign in with Apple"

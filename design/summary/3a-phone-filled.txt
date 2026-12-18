@@ -1,0 +1,19 @@
+Fram "3a — Sign In or Sign Up via Phone (Creator) — Filled (Active)"  @0,0 1440x960  bgimage
+  Fram "Frame 1"  @0,0 1440x960  bg#FFFFFF/80  background_blur(0,0,4 )
+  Fram "Auth Card"  @440,262 560x435  col gap0 pad0/0/0/0 /  bg#FFFFFF  border1#E2E0E6  r24  drop_shadow(0,4,12 #000000/8)
+    Fram "Section A"  @441,263 558x432  col gap24 pad48/48/32/48 /CENTER
+      Fram "Brand Mark"  @684,311 72x72  row gap0 pad0/0/0/0 CENTER/CENTER  bgimage  r36
+      Fram "Heading Group"  @489,407 462x56  col gap4 pad0/0/0/0 /
+        Text "Welcome to Creators.app"  @489,407 462x28  Geist 600 20/28 #353241 center  "Welcome to Creators.app"
+        Text "Please sign in or sign up below."  @489,439 462x24  Geist 400 16/24 #5F5F69 center  "Please sign in or sign up below."
+      Fram "Email Row"  @489,487 462x24  row gap0 pad0/0/0/0 SPACE_BETWEEN/CENTER
+        Text "Mobile number"  @489,487 115x24  Geist 600 16/24 #353241 left  "Mobile number"
+        Fram "Mobile Toggle"  @853,487 98x24  row gap6 pad0/0/0/0 /CENTER
+          Inst "Icon/Envelope"  @853,491 16x16
+            Inst "Envelope"  @853,491 16x16
+          Text "Use Email"  @875,487 76x24  Geist 600 16/24 #5F5F69 left  "Use Email"
+      Inst "Textfield"  @489,535 462x56  row gap0 pad0/16/0/16 /CENTER  bg#FFFFFF  border1#E2E0E6  r8
+        Text "Label"  @505,551 430x24  Geist 400 16/24 #353241 left  "+91 98765 43210"
+      Inst "Button"  @489,615 462x48  row gap0 pad8/24/8/24 CENTER/CENTER  bg#18171D  r8
+        Text "Button"  @678,627 84x24  Geist 600 16/24 #FFFFFF left  "Send Code"
+    Rect "Divider"  @441,695 558x1  bg#F0EEEB

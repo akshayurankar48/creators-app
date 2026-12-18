@@ -1,0 +1,23 @@
+Fram "Landing Page — Lo-Fi (Dummy)"  @0,0 1440x1396  col gap0 pad0/0/0/0 /  bg#FFFFFF
+  Fram "Nav"  @0,0 1440x65  row gap0 pad16/24/16/24 SPACE_BETWEEN/CENTER  bg#F5F5F5
+    Rect "Logo placeholder"  @24,21 110x24  bg#BFBFBF
+    Fram "Nav Links"  @417,24 250x17  row gap32 pad0/0/0/0 /CENTER  bg#FFFFFF
+      Text "Nav 1"  @417,24 37x17  Inter 400 14/17 #737373 left  "Nav 1"
+      Text "Nav 2"  @486,24 39x17  Inter 400 14/17 #737373 left  "Nav 2"
+      Text "Nav 3"  @557,24 39x17  Inter 400 14/17 #737373 left  "Nav 3"
+      Text "Nav 4"  @628,24 39x17  Inter 400 14/17 #737373 left  "Nav 4"
+    Fram "Frame 35"  @949,16 467x33  row gap283 pad0/0/0/0 SPACE_BETWEEN/CENTER
+      Text "Sign In"  @949,24 298x17  Inter 400 14/17 #000100 right  "Sign In"
+      Fram "Sign In button placeholder"  @1271,16 145x33  row gap0 pad8/16/8/16 /  bg#1E1E1E  r4
+        Text "Join as a Creator"  @1287,24 113x17  Inter 400 14/17 #FFFFFF left  "Join as a Creator"
+  Fram "Hero"  @0,65 1440x1331  col gap20 pad96/24/96/24 /CENTER  bg#FAFAFA
+    Text "PLACEHOLDER EYEBROW TEXT"  @615,161 210x15  Inter 400 12/15 ls1.20 #8C8C8C left  "PLACEHOLDER EYEBROW TEXT"
+    Text "Lo-Fi Dummy Headline Goes Here"  @340,196 760x116  Inter 700 48/58 #333333 center  "Lo-Fi Dummy Headline Goes Here"
+    Text "Placeholder supporting copy for the dummy landing page. This text stands in for real messaging until content is finalized."  @440,332 560x44  Inter 400 18/22 #737373 center  "Placeholder supporting copy for the dummy landing page. This text stands in for real messaging until content is finalized."
+    Fram "CTA Row"  @588,396 264x43  row gap12 pad0/0/0/0 /  bg#FFFFFF
+      Fram "Primary button placeholder"  @588,396 126x41  row gap0 pad12/24/12/24 /  bg#4D4D4D  r4
+        Text "Get Started"  @612,408 78x17  Inter 400 14/17 #FFFFFF left  "Get Started"
+      Fram "Secondary button placeholder"  @726,396 126x43  row gap0 pad12/24/12/24 /  border1#B3B3B3  r4
+        Text "Learn More"  @751,409 76x17  Inter 400 14/17 #4D4D4D left  "Learn More"
+    Fram "Hero image placeholder"  @220,459 1000x460  bg#D9D9D9
+      Text "IMAGE PLACEHOLDER"  @645,681 150x17  Inter 400 14/17 #8C8C8C left  "IMAGE PLACEHOLDER"

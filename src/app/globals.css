@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens, taken from the Figma file "Assignment" via the REST API
+ * (design/spec, design/summary). Names describe the role, values are exact.
+ */
+@theme {
+  /* Fonts (next/font variables, set in app/layout.tsx) */
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-inter: var(--font-inter-family), ui-sans-serif, system-ui, sans-serif;
+  --font-manrope: var(--font-manrope-family), ui-sans-serif, system-ui, sans-serif;
+  --font-figtree: var(--font-figtree-family), ui-sans-serif, system-ui, sans-serif;
+  --font-dmsans: var(--font-dmsans-family), ui-sans-serif, system-ui, sans-serif;
+  --font-urbanist: var(--font-urbanist-family), ui-sans-serif, system-ui, sans-serif;
+
+  /* Ink + text */
+  --color-ink: #18171d; /* primary buttons, strong text */
+  --color-ink-2: #17171c;
+  --color-heading: #353241; /* headings, labels */
+  --color-body: #5f5f69; /* secondary copy */
+  --color-muted: #6c6c77; /* placeholders, meta */
+  --color-subtle: #8a8a96;
+  --color-faint: #a6a6ad; /* disabled text */
+
+  /* Surfaces */
+  --color-page: #ffffff;
+  --color-canvas: #f5f6f9; /* dashboard sidebar */
+  --color-soft: #fafaf8; /* social buttons */
+  --color-sand: #f1f0ec; /* email chip */
+  --color-sand-2: #f0eeeb; /* dividers */
+  --color-disabled: #e5e5e8;
+  --color-line: #e2e0e6; /* borders */
+  --color-line-2: #d0cecb;
+
+  /* Status */
+  --color-danger: #db332e;
+  --color-danger-soft: #fdecec;
+  --color-success: #339933;
+  --color-amber: #b06810;
+  --color-amber-soft: #fff4e5;
+  --color-amber-line: #ffd98c;
+  --color-brand: #592eff; /* onboarding + website accent */
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 14px;
+  --radius-card: 24px;
+
+  /* Elevation */
+  --shadow-card: 0 4px 12px rgb(0 0 0 / 0.08);
+  --shadow-pop: 0 12px 32px rgb(24 23 29 / 0.14), 0 2px 6px rgb(24 23 29 / 0.06);
+
+  /* Motion */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --animate-fade-in: fade-in 160ms var(--ease-out-quart);
+  --animate-pop-in: pop-in 200ms var(--ease-out-quart);
+  --animate-slide-in-right: slide-in-right 260ms var(--ease-out-quart);
+  --animate-toast-in: toast-in 240ms var(--ease-out-quart);
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+  }
+  @keyframes pop-in {
+    from { opacity: 0; transform: translateY(6px) scale(0.98); }
+  }
+  @keyframes slide-in-right {
+    from { transform: translateX(24px); opacity: 0; }
+  }
+  @keyframes toast-in {
+    from { transform: translateY(12px); opacity: 0; }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--color-page);
+    color: var(--color-heading);
+    font-family: var(--font-sans);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}

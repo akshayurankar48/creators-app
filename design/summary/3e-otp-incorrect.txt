@@ -1,0 +1,31 @@
+Fram "3e — OTP Verification — Error (Incorrect Code)"  @0,0 1440x960  bg#FFFFFF,image  background_blur(0,0,0 )
+  Fram "Desktop - 2"  @0,0 1440x960  bg#FFFFFF/50  background_blur(0,0,18.600000381469727 )
+  Fram "Auth Card"  @440,287 560x425  col gap24 pad48/48/48/48 /  bg#FFFFFF  border1#E2E0E6  r24  drop_shadow(0,4,12 #000000/8)
+    Fram "Back Row"  @489,336 16x16  row gap0 pad0/0/0/0 /CENTER
+      Inst "Icon/ArrowLeft"  @489,336 16x16
+        Inst "ArrowLeft"  @489,336 16x16
+    Fram "Heading Group"  @489,376 462x56  col gap4 pad0/0/0/0 /
+      Text "Enter verification code"  @489,376 462x28  Geist 500 18/28 #353241 left  "Enter verification code"
+      Text "We sent a 6-digit code to +91 98765 43210."  @489,408 462x24  Geist 400 16/24 #5F5F69 left  "We sent a 6-digit code to +91 98765 43210."
+    Fram "OTP Row"  @489,456 462x56  row gap0 pad0/0/0/0 SPACE_BETWEEN/
+      Fram "OTP Digit"  @489,456 56x56  bg#FFFFFF  border1.5#DB332E  r8
+        Text "4"  @489,472 56x24  Inter 500 20/24 #DB332E center  "4"
+      Fram "OTP Digit"  @570,456 56x56  bg#FFFFFF  border1.5#DB332E  r8
+        Text "8"  @570,472 56x24  Inter 500 20/24 #DB332E center  "8"
+      Fram "OTP Digit"  @651,456 56x56  bg#FFFFFF  border1.5#DB332E  r8
+        Text "2"  @651,472 56x24  Inter 500 20/24 #DB332E center  "2"
+      Fram "OTP Digit"  @733,456 56x56  bg#FFFFFF  border1.5#DB332E  r8
+        Text "9"  @733,472 56x24  Inter 500 20/24 #DB332E center  "9"
+      Fram "OTP Digit"  @814,456 56x56  bg#FFFFFF  border1.5#DB332E  r8
+        Text "1"  @814,472 56x24  Inter 500 20/24 #DB332E center  "1"
+      Fram "OTP Digit"  @895,456 56x56  bg#FFFFFF  border1.5#DB332E  r8
+        Text "6"  @895,472 56x24  Inter 500 20/24 #DB332E center  "6"
+    Fram "Frame"  @489,536 462x15  row gap6 pad0/0/0/0 /CENTER
+      Inst "Icon/Warning"  @489,537 14x14
+        Inst "Warning"  @489,537 14x14
+      Text "That code didn't match. Try again."  @509,536 194x15  Inter 400 12/15 #DB332E left  "That code didn't match. Try again."
+    Fram "Resend Wrap"  @489,575 462x16  row gap4 pad0/0/0/0 CENTER/
+      Text "Didn't get a code?"  @623,575 99x16  Geist 400 12/16 #5F5F69 left  "Didn't get a code?"
+      Text "Resend in 00:30"  @726,575 92x16  Geist 400 12/16 #353241 left  "Resend in 00:30"
+    Inst "Button"  @489,615 462x48  row gap0 pad8/24/8/24 CENTER/CENTER  bg#18171D  r8
+      Text "Button"  @697,627 46x24  Geist 600 16/24 #FFFFFF left  "Verify"

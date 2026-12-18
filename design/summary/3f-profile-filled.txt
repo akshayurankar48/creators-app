@@ -1,0 +1,26 @@
+Fram "3f — Profile Completion (Creator) — Filled (Active)"  @0,0 1440x960  bg#FFFFFF,image  background_blur(0,0,0 )
+  Fram "Desktop - 2"  @0,0 1440x1024  bg#FFFFFF/50  background_blur(0,0,18.600000381469727 )
+  Fram "Card"  @500,222 440x602  col gap24 pad48/40/48/40 /CENTER  bg#FFFFFF  border1#E2E0E6  r16  drop_shadow(0,4,16 #000000/6)
+    Text "Complete your profile"  @572,271 297x34  Inter 700 28/34 #353241 center  "Complete your profile"
+    Text "This is how fans will see you."  @625,329 191x17  Inter 400 14/17 #5F5F69 center  "This is how fans will see you."
+    Fram "Avatar Upload"  @675,370 90x90
+      Inst "Avatars"  @675,370 90x90  col gap0 pad0/0/0/0 CENTER/CENTER  bg#D9D9D9  r1406.25
+        Inst "user-01"  @698,393 45x45
+      Fram "Frame 7"  @743,438 22x22  col gap10 pad0/0/0/0 CENTER/CENTER  bg#353241  r11
+        Text "+"  @749,445 10x9  Inter 700 14/17 #FFFFFF center  "+"
+    Fram "Field Row — Name"  @541,484 358x78  row gap12 pad0/0/0/0 /  bg#FFFFFF
+      Fram "Field — First Name"  @541,484 173x78  col gap6 pad0/0/0/0 /  bg#FFFFFF
+        Text "First Name"  @541,484 68x16  Inter 500 13/16 #5F5F69 left  "First Name"
+        Inst "Textfield"  @541,506 173x56  row gap0 pad0/16/0/16 /CENTER  bg#FFFFFF  border1#E2E0E6  r8
+          Text "Label"  @557,522 141x24  Inter 400 16/24 #353241 left  "Aanya"
+      Fram "Field — Last Name"  @726,484 173x78  col gap6 pad0/0/0/0 /  bg#FFFFFF
+        Text "Last Name"  @726,484 67x16  Inter 500 13/16 #5F5F69 left  "Last Name"
+        Inst "Textfield"  @726,506 173x56  row gap0 pad0/16/0/16 /CENTER  bg#FFFFFF  border1#E2E0E6  r8
+          Text "Label"  @742,522 141x24  Inter 400 16/24 #353241 left  "Kapoor"
+    Fram "Field — Username"  @541,586 358x78  col gap6 pad0/0/0/0 /  bg#FFFFFF
+      Text "Username"  @541,586 64x16  Inter 500 13/16 #5F5F69 left  "Username"
+      Inst "Textfield"  @541,608 358x56  row gap0 pad0/16/0/16 /CENTER  bg#FFFFFF  border1#E2E0E6  r8
+        Text "Label"  @557,624 326x24  Inter 400 16/24 #353241 left  "aanya"
+    Text "creators.app/aanya"  @665,688 110x15  Inter 400 12/15 #6C6C77 left  "creators.app/aanya"
+    Inst "Button"  @541,727 358x48  row gap0 pad8/24/8/24 CENTER/CENTER  bg#18171D  r8
+      Text "Button"  @685,739 70x24  Inter 500 16/24 #FFFFFF left  "Continue"
