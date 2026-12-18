@@ -1,0 +1,14 @@
+# Local Postgres for development and end-to-end tests (production uses Neon).
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: creators
+      POSTGRES_PASSWORD: creators
+      POSTGRES_DB: creators
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:
