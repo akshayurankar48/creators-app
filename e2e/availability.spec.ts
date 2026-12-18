@@ -118,7 +118,7 @@ test("add unavailable days warns about booked calls, then remove them", async ({
   ).toBeVisible();
   await dialog.getByLabel("Note for yourself (optional)").fill("Goa shoot");
   await dialog.getByRole("button", { name: "Add unavailable days" }).click();
-  await expect(dialog).toBeHidden();
+  await expect(dialog).toBeHidden({ timeout: 10_000 }); // closes after the server saves
 
   const item = page.getByRole("listitem").filter({ hasText: "Goa shoot" });
   await expect(item).toBeVisible();

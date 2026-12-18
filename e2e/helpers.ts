@@ -20,3 +20,12 @@ export async function resetDemo(page: Page) {
   const res = await page.request.post("/api/demo/reset", { headers: { origin: BASE_URL } });
   if (!res.ok()) throw new Error(`demo reset failed: ${res.status()}`);
 }
+
+/** POST to an auth endpoint, waiting out production rate limits (429) like signInAsDemo. */
+export async function authPost(page: Page, path: string, data: Record<string, unknown>) {
+  for (let attempt = 0; ; attempt++) {
+    const res = await page.request.post(path, { data, headers: { origin: BASE_URL } });
+    if (res.status() !== 429 || attempt >= 6) return res;
+    await page.waitForTimeout(Math.min(Math.max(Number(res.headers()["x-retry-after"] ?? 5), 1), 15) * 1000);
+  }
+}

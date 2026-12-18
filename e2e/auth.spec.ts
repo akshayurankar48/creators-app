@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { BASE_URL, DEMO, signInAsDemo } from "./helpers";
+import { authPost, BASE_URL, DEMO, signInAsDemo } from "./helpers";
 
 const unique = () => `${Date.now()}${Math.floor(Math.random() * 1000)}`;
 
@@ -70,10 +70,7 @@ test.describe("Sign in / sign up", () => {
 
   test("forgot password: reset link sets a new password", async ({ page }) => {
     const email = `reset.${unique()}@example.com`;
-    const created = await page.request.post("/api/auth/sign-up/email", {
-      data: { email, password: "Start@1234", name: "reset" },
-      headers: { origin: BASE_URL },
-    });
+    const created = await authPost(page, "/api/auth/sign-up/email", { email, password: "Start@1234", name: "reset" });
     expect(created.ok()).toBeTruthy();
     await page.context().clearCookies();
 
