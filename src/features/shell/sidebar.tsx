@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { DropdownMenu } from "radix-ui";
+import { authClient } from "@/lib/auth-client";
 import { useState } from "react";
 import {
   BookOpen,
@@ -11,6 +13,8 @@ import {
   ChevronRight,
   ChevronUp,
   Handshake,
+  LogOut,
+  UserRound,
   House,
   Images,
   Menu,
@@ -122,18 +126,60 @@ function WebsitePill({ user }: { user: ShellUser }) {
 }
 
 function AccountCard({ user }: { user: ShellUser }) {
+  const router = useRouter();
+  const [signingOut, setSigningOut] = useState(false);
+  async function signOut() {
+    setSigningOut(true);
+    await authClient.signOut();
+    router.replace("/signin");
+    router.refresh();
+  }
   return (
-    <div className="flex h-[63px] items-center gap-2.5 rounded-[10px] border border-line bg-white px-3">
-      <Initials text={user.initials} />
-      <div className="min-w-0 flex-1">
-        <p className="truncate text-sm leading-5 font-medium text-heading">{user.name}</p>
-        <p className="truncate text-[11px] leading-4 text-muted">{user.email}</p>
-      </div>
-      <span className="flex flex-col text-muted" aria-hidden>
-        <ChevronUp className="size-3.5" strokeWidth={1.5} />
-        <ChevronDown className="-mt-0.5 size-3.5" strokeWidth={1.5} />
-      </span>
-    </div>
+    <DropdownMenu.Root>
+      <DropdownMenu.Trigger
+        aria-label={`Account: ${user.name}`}
+        className="flex h-[63px] w-full items-center gap-2.5 rounded-[10px] border border-line bg-white px-3 text-left transition-colors duration-150 hover:bg-soft data-[state=open]:bg-soft"
+      >
+        <Initials text={user.initials} />
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-sm leading-5 font-medium text-heading">{user.name}</span>
+          <span className="block truncate text-[11px] leading-4 text-muted">{user.email}</span>
+        </span>
+        <span className="flex flex-col text-muted" aria-hidden>
+          <ChevronUp className="size-3.5" strokeWidth={1.5} />
+          <ChevronDown className="-mt-0.5 size-3.5" strokeWidth={1.5} />
+        </span>
+      </DropdownMenu.Trigger>
+      <DropdownMenu.Portal>
+        <DropdownMenu.Content
+          side="top"
+          align="start"
+          sideOffset={8}
+          className="animate-pop-in z-50 w-[var(--radix-dropdown-menu-trigger-width)] rounded-[10px] border border-line bg-white p-1 shadow-pop"
+        >
+          <DropdownMenu.Item asChild>
+            <Link
+              href="/onboarding/profile"
+              className="flex h-9 items-center gap-2 rounded-md px-3 text-sm text-heading outline-none data-[highlighted]:bg-soft"
+            >
+              <UserRound className="size-4 text-body" strokeWidth={1.5} aria-hidden />
+              Edit profile
+            </Link>
+          </DropdownMenu.Item>
+          <DropdownMenu.Item
+            onSelect={(e) => {
+              e.preventDefault();
+              void signOut();
+            }}
+            disabled={signingOut}
+            className="flex h-9 cursor-pointer items-center gap-2 rounded-md px-3 text-sm font-medium text-danger outline-none data-[disabled]:opacity-60 data-[highlighted]:bg-danger-soft"
+          >
+            <LogOut className="size-4" strokeWidth={1.5} aria-hidden />
+            {signingOut ? "Signing out…" : "Sign out"}
+          </DropdownMenu.Item>
+        </DropdownMenu.Content>
+      </DropdownMenu.Portal>
+    </DropdownMenu.Root>
   );
 }
 
