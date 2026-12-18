@@ -25,14 +25,16 @@ export function StepBody({ children }: { children: ReactNode }) {
   return <div className="flex flex-col gap-6 p-6 sm:p-12">{children}</div>;
 }
 
-/** Checkered 72px placeholder mark from the wireframe. */
+/** Brand mark (72px), replacing the wireframe's checkered placeholder circle. */
 export function BrandMark() {
   return (
-    <span
-      aria-hidden
-      className="block size-[72px] rounded-full"
-      style={{ background: "repeating-conic-gradient(#ebebeb 0 25%, #fafafa 0 50%) 0 0 / 9px 9px" }}
-    />
+    <span aria-hidden className="grid size-[72px] place-items-center rounded-full bg-[#f1f0ec]">
+      <svg viewBox="0 0 32 32" className="size-10">
+        <rect width="32" height="32" rx="9" fill="#18171D" />
+        <circle cx="16" cy="16" r="7" fill="none" stroke="#fff" strokeWidth="2.5" />
+        <circle cx="16" cy="16" r="2.25" fill="#fff" />
+      </svg>
+    </span>
   );
 }
 
