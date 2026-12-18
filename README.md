@@ -56,7 +56,7 @@ Node 24 (`.nvmrc`). Tests: `npm test` (unit) and `npx playwright test` (e2e, des
 
 | Screens | Pixels differing vs Figma |
 |---|---|
-| Landing, sign in, phone, password, create password, OTP, reset | 0.2 – 2.8 % |
+| Sign in, phone, password, create password, OTP, reset | 0.5 – 2.8 % |
 | Profile (3f), website preview (3g) | 1.2 – 1.6 % |
 | Availability states (C5–C42) | 2.3 – 3.9 % |
 | Calls, side panel, join/live states, notifications | 1.0 – 3.6 % |
@@ -85,6 +85,16 @@ The Figma designs only Bookings in the dashboard. The other sidebar pages are si
 - **Learn & Earn:** short guides that link into the app.
 
 The C51/C51b reminder cards still appear on every page; in the Figma they float over a skeleton dashboard, here they float over the real Home.
+
+**Placeholders replaced with real content**
+The wireframes use grey "IMAGE PLACEHOLDER" boxes, a grey logo bar and dummy copy.
+
+- **Landing:** real product copy from the Bookings intro (C0), a creator photo with a floating booking-request card, and a "How it works" strip that the Learn More button scrolls to.
+- **Sign-in card:** the checkered circle is now the Creators.app mark.
+- **Website preview (3g):** the grey post tiles and Highlights are real photos.
+- **Layout:** sizes and positions follow the frames.
+
+Photos are free-licence stock, credited below.
 
 **Added because the flow needed it (not in Figma)**
 - **Pricing tab**, designed in the same visual language as Availability.
@@ -134,6 +144,17 @@ See [docs/FOLLOW-UPS.md](docs/FOLLOW-UPS.md) for how to switch each one on:
 - No SMS is sent; the code is `123456`.
 - No reset email is sent; the link is shown on the Check your inbox screen.
 - Join opens a toast instead of a video call.
+
+## Photo credits
+
+All free to use under the [Unsplash](https://unsplash.com/license) and [Pexels](https://www.pexels.com/license/) licences.
+
+- **Landing hero:** [Vitaly Gariev on Unsplash](https://unsplash.com/photos/C5cbpx97MRI).
+- **Website preview, from Pexels:**
+  - Market and produce: [N Voitkevich](https://www.pexels.com/photo/fresh-vegetables-on-a-woven-tray-5425794/), [Karen Longwell](https://www.pexels.com/photo/vibrant-farmers-market-in-toronto-with-fresh-produce-32465897/), [Alesia Kozik](https://www.pexels.com/photo/a-person-holding-fresh-tomatoes-7341848/), [RDNE](https://www.pexels.com/photo/vegetables-on-woven-basket-7782057/).
+  - Studio and classes: [sunlit studio](https://www.pexels.com/photo/sunlit-modern-pilates-studio-with-equipment-37573625/), [silverkblack](https://www.pexels.com/photo/group-yoga-class-in-minimalist-studio-setting-39190415/), [Yan Krukau](https://www.pexels.com/photo/women-in-a-yoga-class-8436684/).
+  - Food: [Nicola Barts](https://www.pexels.com/photo/a-mouthwatering-breakfast-bowl-on-a-wooden-surface-7937002/), [Piotr Arnoldes](https://www.pexels.com/photo/tasty-smoothie-bowl-with-fresh-fruits-and-coconut-flakes-6771602/).
+  - Creator: [Kampus Production](https://www.pexels.com/photo/a-woman-vlogging-7514830/).
 
 ## How AI was used
 
