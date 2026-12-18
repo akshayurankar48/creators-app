@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { BadgeCheck, ChevronDown, ChevronRight, Image as ImageIcon, Pin, Send } from "lucide-react";
+import { BadgeCheck, ChevronDown, ChevronRight, Pin, Send } from "lucide-react";
 import { cn } from "@/lib/cn";
 
 /** Natural width of the browser mock in the 3g frame; it scales down to fit smaller screens. */
@@ -13,6 +13,15 @@ const MOCK_H = 763;
  * 3g website preview: a browser mock showing the creator's page (design sample content).
  * `accent` and `fontClass` restyle it live from the "Make it yours" panel.
  */
+const HIGHLIGHTS = [
+  ["Yoga", "/images/site/studio-warrior.jpg"],
+  ["Recipes", "/images/site/hl-recipes.jpg"],
+  ["Studio", "/images/site/studio-sunlit.jpg"],
+  ["Q&A", "/images/site/hl-qa.jpg"],
+  ["Travel", "/images/site/market-stall.jpg"],
+  ["Tips", "/images/site/hl-tips.jpg"],
+] as const;
+
 export function SitePreview({ username, accent, fontClass }: { username: string; accent: string; fontClass: string }) {
   const outer = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
@@ -120,12 +129,11 @@ function BrowserMock({ username, accent, fontClass }: { username: string; accent
             <div className="h-[80px] overflow-hidden rounded-[12px] bg-sand px-[6px] pt-[9px]">
               <p className="text-[10px] leading-[13px] font-semibold">Highlights</p>
               <div className="mt-[9px] flex gap-[4.5px]">
-                {["Yoga", "Recipes", "Studio", "Q&A", "Travel", "Tips"].map((h) => (
+                {HIGHLIGHTS.map(([h, src]) => (
                   <div key={h} className="flex w-[33px] shrink-0 flex-col items-center gap-[5px]">
-                    <span
-                      className="size-[33px] rounded-[8px]"
-                      style={{ background: "repeating-conic-gradient(#ebebeb 0 25%, #f6f6f6 0 50%) 0 0 / 6px 6px" }}
-                    />
+                    <span className="relative size-[33px] overflow-hidden rounded-[8px] bg-[#ebebeb]">
+                      <Image src={src} alt="" fill sizes="66px" className="object-cover" />
+                    </span>
                     <span className="text-[6px] leading-none text-[#7A7A82]">{h}</span>
                   </div>
                 ))}
@@ -146,11 +154,15 @@ function BrowserMock({ username, accent, fontClass }: { username: string; accent
               Pinned <span className="ml-[3px] text-[#919199]">1h ago</span>
             </p>
             <div className="mt-[7px] grid h-[187px] grid-cols-[175px_62px_61px] grid-rows-2 gap-[2.5px] overflow-hidden rounded-[10px]">
-              <Tile className="row-span-2" />
-              <Tile />
-              <Tile />
-              <Tile />
-              <div className="grid place-items-center bg-[#53514F] text-[13px] font-medium text-white">+3</div>
+              <Tile src="/images/site/market-basket.jpg" alt="Basket of fresh vegetables" className="row-span-2" sizes="350px" />
+              <Tile src="/images/site/market-stall.jpg" alt="Market stall" />
+              <Tile src="/images/site/market-tomatoes.jpg" alt="Picking tomatoes" />
+              <Tile src="/images/site/market-greens.jpg" alt="Basket of greens" />
+              <div className="relative grid place-items-center overflow-hidden text-[13px] font-medium text-white">
+                <Image src="/images/site/hl-tips.jpg" alt="" fill sizes="124px" className="object-cover" />
+                <span className="absolute inset-0 bg-[#18171d]/55" />
+                <span className="relative">+3</span>
+              </div>
             </div>
             <p className="mt-[8px] text-[9px] leading-[11px]">Sunday market haul + what&apos;s in my studio bag this week</p>
             <Divider className="mt-[13px]" />
@@ -163,9 +175,9 @@ function BrowserMock({ username, accent, fontClass }: { username: string; accent
             <Divider className="mt-[11px]" />
             <p className="mt-[9px] text-[6.5px] leading-[9px] text-[#7F7F88]">5h ago</p>
             <div className="mt-[5px] grid h-[187px] grid-cols-[175px_1fr] grid-rows-2 gap-[2.5px] overflow-hidden rounded-[10px]">
-              <Tile className="row-span-2" />
-              <Tile />
-              <Tile />
+              <Tile src="/images/site/studio-sunlit.jpg" alt="Sunlit yoga studio" className="row-span-2" sizes="350px" />
+              <Tile src="/images/site/studio-warrior.jpg" alt="Warrior pose class" />
+              <Tile src="/images/site/studio-class.jpg" alt="Group class" />
             </div>
             <p className="mt-[9px] text-[9px] leading-[11px]">Studio shoot</p>
             <Divider className="mt-[12px]" />
@@ -226,10 +238,10 @@ function Chip({ children, dark }: { children: React.ReactNode; dark?: boolean })
   );
 }
 
-function Tile({ className }: { className?: string }) {
+function Tile({ src, alt, className, sizes = "250px" }: { src: string; alt: string; className?: string; sizes?: string }) {
   return (
-    <div className={cn("grid place-items-center bg-[#D0CECB]", className)}>
-      <ImageIcon className="size-[12px] text-[#353241]" strokeWidth={1.75} />
+    <div className={cn("relative overflow-hidden bg-[#D0CECB]", className)}>
+      <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" />
     </div>
   );
 }
