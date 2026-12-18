@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { BASE_URL, DEMO } from "./helpers";
+import { BASE_URL, DEMO, signInAsDemo } from "./helpers";
 
 const unique = () => `${Date.now()}${Math.floor(Math.random() * 1000)}`;
 
@@ -105,5 +105,28 @@ test.describe("Sign in / sign up", () => {
   test("protected pages redirect to sign in", async ({ page }) => {
     await page.goto("/bookings");
     await expect(page).toHaveURL(/\/signin$/);
+  });
+
+  test("a stale session cookie never traps the user (landing CTAs still work)", async ({ page, context }) => {
+    const secure = BASE_URL.startsWith("https");
+    await context.addCookies([
+      { name: `${secure ? "__Secure-" : ""}creators.session_token`, value: "stale.token", url: BASE_URL, secure, httpOnly: true, sameSite: "Lax" },
+    ]);
+    await page.goto("/");
+    await page.getByRole("link", { name: "Sign In", exact: true }).click();
+    await expect(page.getByRole("heading", { name: "Welcome to Creators.app" })).toBeVisible();
+    expect((await context.cookies()).some((c) => c.name.endsWith("creators.session_token"))).toBe(false);
+  });
+
+  test("sign out from the account menu, then landing Sign In shows the sign-in screen", async ({ page, isMobile }) => {
+    await signInAsDemo(page);
+    await page.goto("/bookings");
+    if (isMobile) await page.getByRole("button", { name: "Open menu" }).click();
+    await page.getByRole("button", { name: /^Account:/ }).last().click();
+    await page.getByRole("menuitem", { name: "Sign out" }).click();
+    await expect(page).toHaveURL(/\/signin/);
+    await page.goto("/");
+    await page.getByRole("link", { name: "Join as a Creator" }).click();
+    await expect(page.getByRole("heading", { name: "Welcome to Creators.app" })).toBeVisible();
   });
 });
